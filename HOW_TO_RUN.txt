@@ -48,7 +48,7 @@ Push notifications (Firebase Cloud Messaging) — src/native-push.ts:
 
   The app registers for push after sign-in and the backend sends to that
   device (usil-backend/server/push/). It stays off until the Firebase files
-  for app id sa.usil.app are in place, then needs a fresh cap:sync + build:
+  for app ids sa.usil.app (Android) and sa.usilksa.app (iOS) are in place, then needs a fresh cap:sync + build:
 
     android/app/google-services.json        Firebase → Android app
     ios/App/App/GoogleService-Info.plist    Firebase → iOS app (add it to the

@@ -7,6 +7,7 @@ import { KeyboardResize } from '@capacitor/keyboard';
  * runtime by src/native-origin.ts — see that file for why.
  */
 const config: CapacitorConfig = {
+  // Android's applicationId. The iOS bundle ID is sa.usilksa.app, set in the Xcode project.
   appId: 'sa.usil.app',
   appName: 'يوصل',
   webDir: 'dist',
