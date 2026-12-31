@@ -1,0 +1,5 @@
+CFBundleDisplayName = "يوصل";
+NSCameraUsageDescription = "لالتقاط صورة لحسابك أو لشعارك وصور خدماتك إذا كنت مورّداً.";
+NSPhotoLibraryUsageDescription = "لاختيار صورة لحسابك أو لشعارك وصور خدماتك إذا كنت مورّداً.";
+NSMicrophoneUsageDescription = "لتقول طلبك للمساعد الذكي بدل كتابته. يعمل فقط عندما تضغط زر الميكروفون.";
+NSSpeechRecognitionUsageDescription = "لتحويل كلامك إلى نص عندما تتحدث مع المساعد الذكي.";

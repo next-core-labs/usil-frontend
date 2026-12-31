@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
+	<string>ar</string>
 	<key>CFBundleDisplayName</key>
 	<string>يوصل</string>
 	<key>CFBundleExecutable</key>
@@ -12,6 +12,11 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>ar</string>
+		<string>en</string>
+	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>
@@ -20,8 +25,18 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>لالتقاط صورة لحسابك أو لشعارك وصور خدماتك إذا كنت مورّداً.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>لتقول طلبك للمساعد الذكي بدل كتابته. يعمل فقط عندما تضغط زر الميكروفون.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>لاختيار صورة لحسابك أو لشعارك وصور خدماتك إذا كنت مورّداً.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>لتحويل كلامك إلى نص عندما تتحدث مع المساعد الذكي.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
@@ -32,7 +47,7 @@
 	<string>Main</string>
 	<key>UIRequiredDeviceCapabilities</key>
 	<array>
-		<string>armv7</string>
+		<string>arm64</string>
 	</array>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
