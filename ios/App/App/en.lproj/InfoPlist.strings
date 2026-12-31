@@ -1,0 +1,5 @@
+CFBundleDisplayName = "Usil";
+NSCameraUsageDescription = "Take a photo for your profile, or for your logo and services if you are a provider.";
+NSPhotoLibraryUsageDescription = "Choose a photo for your profile, or for your logo and services if you are a provider.";
+NSMicrophoneUsageDescription = "Speak your request to the smart assistant instead of typing it. Used only while you tap the microphone button.";
+NSSpeechRecognitionUsageDescription = "Turns what you say to the smart assistant into text.";

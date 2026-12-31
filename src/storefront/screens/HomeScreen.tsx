@@ -37,6 +37,7 @@ import { SAUDI_REGIONS, ALL_CITIES_LABEL, cityFilterMatches } from '../../data/s
 import { TESTIMONIALS } from '../../data/services';
 import { PARTNER_LOGOS, APP_STORE_URL, PLAY_STORE_URL } from '../../data/marketing';
 import { cn } from '../../components/ui/cn';
+import { isNativeApp } from '../../native';
 import { useLang } from '../lang';
 import { useStorefront } from '../context';
 import { money, formatCount } from '../money';
@@ -721,7 +722,8 @@ function AppSection() {
   }, []);
 
   const hasStores = Boolean(APP_STORE_URL || PLAY_STORE_URL);
-  if (!hasStores && !prompt) return null;
+  // Inside the app there is nothing to download, and Apple rejects screens that name another store.
+  if (isNativeApp() || (!hasStores && !prompt)) return null;
 
   return (
     <section className="sf-wrap pt-[clamp(48px,7vw,88px)]">

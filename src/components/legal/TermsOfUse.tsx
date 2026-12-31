@@ -17,10 +17,7 @@ export const TermsOfUse: React.FC<LegalPageProps> = ({ onBack }) => {
         ← العودة للسوق
       </button>
       <h1 className="text-2xl sm:text-3xl font-bold text-navy mb-2">شروط الاستخدام</h1>
-      <p className="text-xs text-ink-3 mb-4">يوصل وسيط توريد مناسبات. لا ينظّم الحفل نيابة عنك. آخر تحديث: 8 سبتمبر 2026.</p>
-      <p className="text-xs text-ink-3 mb-8 rounded-2xl border border-line bg-paper p-3 leading-relaxed">
-        هذه الصفحة مسوّدة عمل لمنصة يوصل، وليست استشارة قانونية معتمدة.
-      </p>
+      <p className="text-xs text-ink-3 mb-8">يوصل وسيط توريد مناسبات. لا ينظّم الحفل نيابة عنك. آخر تحديث: 31 ديسمبر 2026.</p>
       <div className="space-y-5 text-sm text-ink-1 leading-relaxed">
         <p>
           الأسعار المعروضة تشمل ضريبة القيمة المضافة 15% والتجهيز ما لم يُذكر خلاف ذلك على البطاقة.
@@ -36,6 +33,18 @@ export const TermsOfUse: React.FC<LegalPageProps> = ({ onBack }) => {
         </p>
         <p>إذا تخلّف مورّد معتمد عن التنفيذ، يوصل ينسّق البديل وفق سياسة الضمان المعروضة عند الدفع.</p>
         <p>المورّد مسؤول عن التراخيص (بلدية، غذاء ودواء للبوفيه). المنصة تراجع طلبات التسجيل قبل التفعيل.</p>
+        <p>
+          لا مكان في يوصل للمحتوى المسيء أو المضلل أو المخالف للأنظمة، ولا للمضايقة في المحادثات. تقدر تبلّغ عن أي
+          خدمة من صفحتها، وتبلّغ عن أي مورّد أو تحظره من المحادثة. نراجع البلاغات خلال 24 ساعة، ونحذف المحتوى
+          المخالف ونوقف حساب صاحبه.
+        </p>
+        <p>
+          تقدر تحذف حسابك من «حسابي» ثم «حذف الحساب». ما يُحذف وما يبقى موضح في{' '}
+          <a href="/privacy" className="text-action font-bold hover:underline">
+            سياسة الخصوصية
+          </a>
+          .
+        </p>
       </div>
     </article>
   );
