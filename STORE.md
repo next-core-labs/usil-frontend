@@ -16,7 +16,7 @@ Arabic first, English below. This slice is marketplace + legal + Android project
 
 ### iOS — ما زال يحتاج Mac
 
-- التطبيق موجود في App Store Connect: Apple ID `6807169838`، Bundle ID `sa.usil.app`.
+- التطبيق موجود في App Store Connect: Apple ID `6807169838`، وأُنشئ بـ Bundle ID `sa.usil.app`. مشروع Xcode صار يستخدم `sa.usilksa.app`، فلازم يطابقه سجل التطبيق قبل الرفع.
 - مشروع Xcode موجود على السيرفر تحت `ios/`. CocoaPods لم تُثبَّت من Linux — على الماك: `cd ios/App && pod install`.
 - **لا يمكن عمل Archive ولا رفع IPA من Linux ولا من iPad.** تحتاج Mac + Xcode → Product → Archive → Upload to App Store Connect.
 - Capacitor يفتح https://usil.app داخل التطبيق (ليس Expo، ليس EAS).
@@ -34,7 +34,7 @@ Arabic first, English below. This slice is marketplace + legal + Android project
 3. ابنِ **AAB موقّع**: `./gradlew bundleRelease` (بعد ضبط `signingConfigs`).
 4. ارفع الـ AAB على [Google Play Console](https://play.google.com/console) مع:
    - Privacy policy: `https://usil.app/privacy`
-   - نفس Bundle ID / applicationId: `sa.usil.app`
+   - applicationId: `sa.usil.app`
 
 هذا الجهاز Linux **لا يرفع** التطبيق إلى Play نيابة عنك.
 
@@ -61,7 +61,7 @@ Hard-refresh after deploys (`Cache-Control: no-store` on HTML).
 
 ### iOS (Mac required)
 
-App Store Connect app exists (Apple ID 6807169838, bundle `sa.usil.app`). Archive/upload **cannot** be done from this Linux VM or from an iPad-only setup. On a Mac: `pod install` in `ios/App`, then Xcode Archive.
+App Store Connect app exists (Apple ID 6807169838, created with bundle `sa.usil.app`). The Xcode project now uses `sa.usilksa.app`, so the app record must match it before uploading. Archive/upload **cannot** be done from this Linux VM or from an iPad-only setup. On a Mac: `pod install` in `ios/App`, then Xcode Archive.
 
 Usil is Capacitor wrapping the live site (`server.url = https://usil.app`). Do not use Expo / EAS / Ionic starter kits.
 

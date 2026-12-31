@@ -118,7 +118,7 @@ docker compose build && docker compose up -d --force-recreate
 - `src/App.tsx` — مناسبات وجمهور فوق الطية، حالات فارغ/تحميل/خطأ
 - دفع ميسر: `../usil backend/server/payments/` + `POST /api/bookings` + `GET /api/payments/moyasar`
 
-`capacitor.config.ts` — `sa.usil.app` يلف https://usil.app
+`capacitor.config.ts` — `sa.usil.app` يلف https://usil.app (معرّف iOS في Xcode: `sa.usilksa.app`)
 
 خطوات المتاجر: [STORE.md](STORE.md)
 # usil-frontend
