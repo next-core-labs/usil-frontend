@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Headset, MessagesSquare, SendHorizontal, Tag, X } from 'lucide-react';
+import { ArrowRight, Ban, Flag, Headset, MessagesSquare, SendHorizontal, Tag, X } from 'lucide-react';
 import { Button, EmptyState, ErrorState, Skeleton, cn } from '../ui';
+import { ConfirmDialog } from '../ui/Modal';
+import { ReportModal } from '../ReportModal';
 import {
   ChatApiError,
   dayLabel,
@@ -50,17 +52,37 @@ export function ChatThread({
   emptyTitle = 'ابدأ المحادثة',
   emptyHint = 'اكتب رسالتك وسيصلك الرد هنا.',
 }: ChatThreadProps) {
-  const { conversation, status, error, send, retry } = useChatThread(threadId, viewer);
+  const { conversation, status, error, send, setBlocked, retry } = useChatThread(threadId, viewer);
   const [draft, setDraft] = useState('');
   const [sending, setSending] = useState(false);
   const [sendError, setSendError] = useState('');
   const [pendingContext, setPendingContext] = useState<ChatContext | undefined>(context);
+  const [reporting, setReporting] = useState(false);
+  const [confirmBlock, setConfirmBlock] = useState(false);
+  const [blocking, setBlocking] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => setPendingContext(context), [context?.id, context?.type]);
 
   const messages = conversation?.messages || [];
+  // Reporting and blocking are between a client and a vendor, never the Usil team.
+  const canModerate = Boolean(threadId) && conversation?.kind === 'client_vendor';
+  const blockedBy = conversation?.blockedBy;
+
+  const changeBlock = async (blocked: boolean) => {
+    setBlocking(true);
+    setSendError('');
+    try {
+      await setBlocked(blocked);
+      setConfirmBlock(false);
+    } catch (err) {
+      setConfirmBlock(false);
+      setSendError(err instanceof ChatApiError ? err.message : 'تعذر تنفيذ الطلب. حاول مرة أخرى.');
+    } finally {
+      setBlocking(false);
+    }
+  };
   const lastId = messages[messages.length - 1]?.id;
 
   // Follow new messages to the bottom.
@@ -113,11 +135,42 @@ export function ChatThread({
         >
           {team ? <Headset className="w-5 h-5" /> : title.trim()[0] || 'ي'}
         </span>
-        <div className="min-w-0">
+        <div className="min-w-0 grow">
           <h3 className="text-sm font-bold text-navy truncate">{title}</h3>
           {subtitle ? <p className="text-2xs text-ink-3 truncate">{subtitle}</p> : null}
         </div>
+        {canModerate ? (
+          <>
+            <Button variant="ghost" size="icon" onClick={() => setReporting(true)} aria-label={`إبلاغ عن ${title}`} title="إبلاغ">
+              <Flag className="w-[18px] h-[18px]" aria-hidden />
+            </Button>
+            {!blockedBy ? (
+              <Button variant="ghost" size="icon" onClick={() => setConfirmBlock(true)} aria-label={`حظر ${title}`} title="حظر">
+                <Ban className="w-[18px] h-[18px]" aria-hidden />
+              </Button>
+            ) : null}
+          </>
+        ) : null}
       </header>
+      {canModerate ? (
+        <>
+          <ReportModal
+            open={reporting}
+            onClose={() => setReporting(false)}
+            subject={title}
+            url={`/api/chats/${encodeURIComponent(threadId || '')}/report`}
+          />
+          <ConfirmDialog
+            open={confirmBlock}
+            onClose={() => setConfirmBlock(false)}
+            onConfirm={() => void changeBlock(true)}
+            loading={blocking}
+            title={`حظر ${title}؟`}
+            message="لن يقدر يراسلك، ولن تقدر تراسله. تقدر تلغي الحظر من نفس المحادثة."
+            confirmLabel="حظر"
+          />
+        </>
+      ) : null}
 
       <div
         ref={listRef}
@@ -212,7 +265,17 @@ export function ChatThread({
             {sendError}
           </p>
         ) : null}
-        <div className="flex items-end gap-2">
+        {blockedBy ? (
+          <div className="flex items-center justify-between gap-3 min-h-11 px-1">
+            <p className="text-sm text-ink-2">{blockedBy === viewer ? `حظرت ${title}.` : 'لا يمكن إرسال رسائل في هذه المحادثة.'}</p>
+            {blockedBy === viewer ? (
+              <Button onClick={() => void changeBlock(false)} loading={blocking}>
+                إلغاء الحظر
+              </Button>
+            ) : null}
+          </div>
+        ) : null}
+        <div className={cn('items-end gap-2', blockedBy ? 'hidden' : 'flex')}>
           <label htmlFor={`chat-input-${threadId || 'new'}`} className="sr-only">
             اكتب رسالتك
           </label>

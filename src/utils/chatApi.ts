@@ -32,6 +32,8 @@ type ConversationBase = {
   vendorName: string;
   clientId?: string;
   clientName?: string;
+  /** The side that blocked the other; nobody can write until it unblocks. */
+  blockedBy?: ChatSide;
   createdAt: string;
   updatedAt: string;
 };
@@ -92,6 +94,8 @@ export const chatApi = {
     call<Conversation>('/api/chats', input),
   send: (id: string, body: string, context?: ChatContext) =>
     call<ChatMessage>(`/api/chats/${encodeURIComponent(id)}/messages`, { body, context }),
+  setBlocked: (id: string, blocked: boolean) =>
+    call<{ blockedBy: ChatSide | null }>(`/api/chats/${encodeURIComponent(id)}/block`, { blocked }),
   markRead: (id: string) =>
     call<void>(`/api/chats/${encodeURIComponent(id)}/read`, {}).then(() => {
       window.dispatchEvent(new Event(CHAT_READ_EVENT));

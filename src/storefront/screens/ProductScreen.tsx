@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Heart, ShieldCheck, MessageCircle, Star, MapPin, Clock, Check, Minus, Plus, Zap, Store } from 'lucide-react';
+import { Heart, ShieldCheck, MessageCircle, Star, MapPin, Clock, Check, Minus, Plus, Zap, Store, Flag } from 'lucide-react';
 import type { ServiceItem } from '../../types';
 import { FULFILLMENT_LANE_BY_ID, AUDIENCE_LABEL } from '../../data/saudiMarket';
 import { listingPhotoUrls } from '../../utils/catalogMedia';
 import { VendorSocialIcons } from '../../components/vendor/VendorSocialIcons';
 import { cn } from '../../components/ui/cn';
+import { ReportModal } from '../../components/ReportModal';
 import { useLang } from '../lang';
 import { useStorefront } from '../context';
 import { money } from '../money';
@@ -71,6 +72,7 @@ export function ProductScreen() {
   const [slot, setSlot] = useState(1);
   const [qty, setQty] = useState(1);
   const [added, setAdded] = useState(false);
+  const [reporting, setReporting] = useState(false);
 
   useEffect(() => {
     setThumb(0);
@@ -337,6 +339,21 @@ export function ProductScreen() {
                 </button>
               ) : null}
             </div>
+            <button
+              type="button"
+              onClick={() => setReporting(true)}
+              className="mt-2 inline-flex items-center gap-1.5 min-h-11 text-[13px] font-medium text-ink-3 hover:text-danger"
+            >
+              <Flag className="w-3.5 h-3.5" aria-hidden />
+              {L('إبلاغ عن هذه الخدمة', 'Report this service')}
+            </button>
+            <ReportModal
+              open={reporting}
+              onClose={() => setReporting(false)}
+              subject={service.title}
+              url="/api/reports"
+              body={{ listingId: String(service.id), title: service.title }}
+            />
           </div>
         </div>
 

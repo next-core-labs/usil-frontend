@@ -169,11 +169,20 @@ export function useChatThread(threadId: string | null, viewer: ChatSide) {
     [threadId],
   );
 
+  const setBlocked = useCallback(
+    async (blocked: boolean) => {
+      if (!threadId) return;
+      const { blockedBy } = await chatApi.setBlocked(threadId, blocked);
+      setConversation((prev) => (prev && prev.id === threadId ? { ...prev, blockedBy: blockedBy || undefined } : prev));
+    },
+    [threadId],
+  );
+
   const retry = useCallback(() => {
     setStatus('loading');
     lastIdRef.current = undefined;
     void poll();
   }, [poll]);
 
-  return { conversation, status, error, send, retry };
+  return { conversation, status, error, send, setBlocked, retry };
 }

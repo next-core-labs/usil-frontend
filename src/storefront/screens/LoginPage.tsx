@@ -64,7 +64,7 @@ export function LoginPage() {
           </ul>
           <div className="relative mt-8 flex items-center gap-2 text-xs text-on-navy-muted">
             <ShieldCheck className="w-4 h-4 text-sky" aria-hidden />
-            {L('جلسة آمنة · بياناتك تُعالج في السعودية', 'Secure session · data processed in Saudi Arabia')}
+            {L('اتصال مشفّر · لا نبيع بياناتك', 'Encrypted connection · we never sell your data')}
           </div>
         </aside>
 

@@ -612,6 +612,20 @@ export function LoginScreen({
                 </p>
               ) : null}
 
+          {mode === 'register' ? (
+            <p className="text-xs text-ink-3 leading-relaxed">
+              بإنشاء الحساب توافق على{' '}
+              <a href="/terms" className="text-action font-semibold hover:underline">
+                شروط الاستخدام
+              </a>{' '}
+              و
+              <a href="/privacy" className="text-action font-semibold hover:underline">
+                سياسة الخصوصية
+              </a>
+              .
+            </p>
+          ) : null}
+
           <button
             type="submit"
             disabled={loading}

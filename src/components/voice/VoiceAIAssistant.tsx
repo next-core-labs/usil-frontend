@@ -20,6 +20,28 @@ import {
   Check,
 } from 'lucide-react';
 import { VoiceAssistantMessage, ServiceItem } from '../../types';
+import { Modal } from '../ui/Modal';
+import { Button } from '../ui/Button';
+
+/** The shopper agreed that what they type or say may go to an outside AI provider. */
+const AI_CONSENT_KEY = 'usil_ai_consent';
+
+function readConsent(): boolean {
+  try {
+    return localStorage.getItem(AI_CONSENT_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function storeConsent(agreed: boolean) {
+  try {
+    if (agreed) localStorage.setItem(AI_CONSENT_KEY, '1');
+    else localStorage.removeItem(AI_CONSENT_KEY);
+  } catch {
+    /* private mode: asked again next time */
+  }
+}
 
 interface VoiceAIAssistantProps {
   isOpen: boolean;
@@ -65,6 +87,7 @@ export const VoiceAIAssistant: React.FC<VoiceAIAssistantProps> = ({
   const [isProcessing, setIsProcessing] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [speechError, setSpeechError] = useState<string | null>(null);
+  const [consented, setConsented] = useState(readConsent);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
@@ -246,6 +269,41 @@ export const VoiceAIAssistant: React.FC<VoiceAIAssistantProps> = ({
   };
 
   if (!isOpen) return null;
+
+  // Asked before anything is typed, spoken or sent.
+  if (!consented) {
+    return (
+      <Modal open onClose={onClose} title="قبل استخدام المساعد الذكي" size="sm">
+        <div className="space-y-4 text-sm text-ink-1 leading-relaxed">
+          <p>للرد عليك، قد نرسل هذه البيانات إلى مزوّد ذكاء اصطناعي خارجي (Google Gemini أو Anthropic أو OpenAI):</p>
+          <ul className="list-disc ps-5 space-y-1.5 text-ink-2">
+            <li>نص سؤالك، وآخر الرسائل في هذه المحادثة.</li>
+            <li>المدينة التي اخترتها.</li>
+          </ul>
+          <p>إذا استخدمت الميكروفون، يحوّل نظام جهازك صوتك إلى نص، ولا نحفظ التسجيل. لا تكتب بيانات حساسة مثل رقم الهوية أو البطاقة.</p>
+          <p>
+            المساعد اختياري، وتقدر تتصفح وتحجز بدونه. التفاصيل في{' '}
+            <a href="/privacy" className="text-action font-bold hover:underline">
+              سياسة الخصوصية
+            </a>
+            .
+          </p>
+          <div className="flex gap-2.5">
+            <Button
+              variant="primary"
+              onClick={() => {
+                storeConsent(true);
+                setConsented(true);
+              }}
+            >
+              موافق
+            </Button>
+            <Button onClick={onClose}>لا، شكراً</Button>
+          </div>
+        </div>
+      </Modal>
+    );
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/60 backdrop-blur-xs text-right animate-in fade-in duration-200 usil-modal-scroll">
@@ -560,7 +618,18 @@ export const VoiceAIAssistant: React.FC<VoiceAIAssistantProps> = ({
           <div className="flex items-center justify-between text-2xs text-slate-500 pt-0.5">
             <span className="flex items-center gap-1.5">
               <Sparkles className="w-3.5 h-3.5 text-action" />
-              <span>يدعم اللهجة السعودية والفصحى، وتجهيز الباقات المتكاملة</span>
+              <button
+                type="button"
+                onClick={() => {
+                  window.speechSynthesis?.cancel();
+                  storeConsent(false);
+                  setConsented(false);
+                  onClose();
+                }}
+                className="hover:underline min-h-0"
+              >
+                سحب الموافقة على إرسال البيانات للذكاء الاصطناعي
+              </button>
             </span>
             <button
               type="button"

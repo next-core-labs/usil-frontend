@@ -12,6 +12,7 @@ import {
   MapPin,
   User,
   Pencil,
+  Trash2,
 } from 'lucide-react';
 import { roleLabelAr } from '../../contracts/auth/roles';
 import { VendorOwnFileCard } from '../../components/vendor/VendorOwnFileCard';
@@ -24,6 +25,7 @@ import { ProductCard } from '../ProductCard';
 import { useFavorites } from '../favorites';
 import { formatCount } from '../money';
 import { ProfileEditModal } from '../ProfileEditModal';
+import { DeleteAccountModal } from '../DeleteAccountModal';
 
 /** Account page: navy profile card, two honest tiles (orders, unread), menu list, favourites. */
 export function AccountScreen() {
@@ -32,6 +34,7 @@ export function AccountScreen() {
   const fav = useFavorites();
   const [orderCount, setOrderCount] = useState<number | null>(null);
   const [editing, setEditing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     if (!sf.user || sf.user.role !== 'client') return;
@@ -184,16 +187,35 @@ export function AccountScreen() {
         <button
           type="button"
           onClick={() => void sf.logout()}
-          className="w-full flex items-center gap-3.5 px-[18px] py-4 text-danger text-[15px] font-medium text-start transition-colors hover:bg-paper min-h-0"
+          className="w-full flex items-center gap-3.5 px-[18px] py-4 border-b border-line-soft text-danger text-[15px] font-medium text-start transition-colors hover:bg-paper min-h-0"
         >
           <span className="w-9 h-9 rounded-control bg-danger-bg grid place-items-center shrink-0">
             <LogOut className="w-[18px] h-[18px]" aria-hidden />
           </span>
           {t.mLogout}
         </button>
+        <button
+          type="button"
+          onClick={() => setDeleting(true)}
+          className="w-full flex items-center gap-3.5 px-[18px] py-4 text-danger text-[15px] font-medium text-start transition-colors hover:bg-paper min-h-0"
+        >
+          <span className="w-9 h-9 rounded-control bg-danger-bg grid place-items-center shrink-0">
+            <Trash2 className="w-[18px] h-[18px]" aria-hidden />
+          </span>
+          {t.mDelete}
+        </button>
       </div>
 
       <Favorites items={favItems} />
+      <DeleteAccountModal
+        open={deleting}
+        onClose={() => setDeleting(false)}
+        user={user}
+        onDeleted={async () => {
+          await sf.logout();
+          sf.goHome();
+        }}
+      />
       <ProfileEditModal open={editing} onClose={() => setEditing(false)} user={user} onSaved={sf.onAuthSuccess} />
     </main>
   );

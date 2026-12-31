@@ -18,11 +18,7 @@ export const RefundPolicy: React.FC<LegalPageProps> = ({ onBack }) => {
         ← العودة للسوق
       </button>
       <h1 className="text-2xl sm:text-3xl font-bold text-navy mb-2">سياسة الاسترجاع</h1>
-      <p className="text-xs text-ink-3 mb-4">يوصل / Usil · آخر تحديث: 8 سبتمبر 2026 · https://usil.app</p>
-      <p className="text-xs text-ink-3 mb-8 rounded-2xl border border-line bg-paper p-3 leading-relaxed">
-        هذه الصفحة مسوّدة عمل لمنصة يوصل، وليست استشارة قانونية معتمدة. تُعرض على محامٍ سعودي مرخّص
-        قبل الاعتماد النهائي.
-      </p>
+      <p className="text-xs text-ink-3 mb-8">يوصل / Usil · آخر تحديث: 8 سبتمبر 2026 · https://usil.app</p>
       <div className="space-y-6 text-sm text-ink-1 leading-relaxed">
         <p>
           يوصل وسيط توريد مناسبات. الدفع الإلكتروني يتم عبر ميسر (مدى / آبل باي / STC Pay). البطاقة لا تمر
